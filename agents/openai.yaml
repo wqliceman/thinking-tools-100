@@ -1,0 +1,4 @@
+interface:
+  display_name: "现代思维工具 100 · 决策助手"
+  short_description: "用一百个思维工具分析复杂选择、验证关键假设并找出下一步行动"
+  default_prompt: "请用 $thinking-tools-100 帮我判断【要做的决定】。目标是【结果】，不能接受【底线】，已有证据是【事实】。请给出建议、最值得先验证的一件事和改判条件。"
