@@ -17,22 +17,34 @@
 验证后提交并推送到我的仓库，同步本机。不要把原始业务数据写进仓库。
 ```
 
-也可以自己在 PowerShell 中更新。以下命令适用于本机安装方式。先确认仓库地址正确、处于 main 分支且没有未提交修改。若发现改动、分支分叉或检查失败，先停下来核对，保留自己的文件。
+## 从自己的 GitHub 更新本机
+
+在 PowerShell 运行下面这条命令。需要 Python 3.10 或更高版本、Git 和私仓访问权。
+
+```powershell
+python -X utf8 "$HOME\.codex\skills\thinking-tools-100\maintain.py" --update
+```
+
+脚本只接受此私仓的 HTTPS 地址和 main 分支。它先检查本机是否有未提交文件，再拉取远端历史，在内存中检查待更新版本的工具目录，通过后才会快进到刚才检查的提交。遇到本地独立提交、未提交改动、校验失败时会停止。不会强制覆盖本地文件。结构校验不能代替内容评审，建议在新对话复测。
+
+## 自己修改、提交并推送
+
+本机安装目录也是工作副本。先更新，再修改卡片或入口。在 PowerShell 里检查改动。下面以只改了风险与行动工具为例，其他文件请按实际名称选择。
 
 ```powershell
 Set-Location "$HOME\.codex\skills\thinking-tools-100"
-git remote get-url origin
 git status --short --branch
-git fetch origin main
-git diff --stat HEAD origin/main
-git diff HEAD origin/main -- SKILL.md agents references
+git diff
+python -X utf8 maintain.py
 ```
 
-确认要采用这些变化、GitHub 的 Check skill 检查通过后，执行以下命令。建议在新对话复测。
+确认校验与试用都通过后再提交。以下最后一行才会把本地提交同步到 GitHub。如果只想留在本机，先省略最后一行。下次同步前先处理尚未推送的提交。
 
 ```powershell
-git merge --ff-only origin/main
-python -X utf8 tests/check.py
+git add -- references/risk.md
+git diff --cached
+git commit -m "docs(risk): 补充试点退出条件"
+git push origin main
 ```
 
 在新电脑上安装时，先用能访问此私有库的 GitHub 账号登录 Git，然后克隆到一个尚不存在的技能目录。
@@ -47,8 +59,8 @@ git clone https://github.com/wqliceman/thinking-tools-100.git "$HOME\.codex\skil
 
 - 改提问匹配与工作方式，编辑 [SKILL.md](SKILL.md)。改 Codex 显示名和起始提示，编辑 [agents/openai.yaml](agents/openai.yaml)。
 - 修改工具时在 [references](references) 下按编号或名称查找，保留编号。每行依次写编号、工具、触发场景、验证办法、容易误判的情况。按实际用途分组，编号沿用下方对照版本，和文件顺序无关。
-- 改完先执行 `python -X utf8 tests/check.py`。本机也可运行 `python -X utf8 "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .`。检查差异，只提交预期文件，再用 `git push origin main` 更新自己的仓库。
-- 每次向 main 推送或发起拉取请求时，GitHub Actions 检查调用名、文件链接、编号覆盖、重名和缺失字段。结构检查无法证明判断质量。入口规则改变时，用下表复测，记录哪些结论受到影响。
+- 改完先执行 `python -X utf8 maintain.py`。本机也可运行 `python -X utf8 "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .`。检查差异，只提交预期文件，再用 `git push origin main` 更新自己的仓库。
+- 本地校验脚本检查调用名、文件链接、编号覆盖、重名和缺失字段。结构检查无法证明判断质量。入口规则改变时，用下表复测，记录哪些结论受到影响。
 
 ## 复测场景
 
