@@ -2,6 +2,63 @@
 
 **想不明白一件事时，就从那件事说起。** 你可以带来一句听到的话、一个反复出现的念头、一段经历、一个想法，甚至只是两种说不清的矛盾感受。无需先把它变成一道选择题，也不用记工具名称。
 
+## 在新电脑上安装
+
+先装好 Codex，下面四种方法**任选一种**。想在多台电脑上长期使用和更新，推荐方法二。已能调用 `$thinking-tools-100` 的电脑不用重装，直接看[第一次用](#第一次用)。
+
+### 方法一 · 让 Codex 帮你装
+
+把下面这段话发到新电脑的 **Codex 对话框**。
+
+```text
+请从 https://github.com/wqliceman/thinking-tools-100 安装这个技能，让当前用户的所有项目都能用。
+先检查同名技能，已有就保留并告诉我路径。否则装到 ~/.agents/skills/thinking-tools-100/。
+有 Git 优先克隆，没有就下载 ZIP。
+SKILL.md 在仓库根目录，请保留整个目录，检查 references 下的 10 个文件，告诉我怎么验证安装。
+```
+
+### 方法二 · 用 Git 安装，方便以后更新
+
+需要 [Git](https://git-scm.com/downloads)。在 Windows PowerShell、macOS 或 Linux 终端里运行同一条命令。
+
+```sh
+git clone https://github.com/wqliceman/thinking-tools-100.git "$HOME/.agents/skills/thinking-tools-100"
+```
+
+以后在一台电脑上修改并推送到 GitHub 后，其他电脑再更新。确认本地没有未提交的修改后运行下面的命令。若提示分支分叉，请先核对改动，保留自己的版本。
+
+```sh
+git -C "$HOME/.agents/skills/thinking-tools-100" pull --ff-only
+```
+
+### 方法三 · 下载 ZIP，适合没装 Git 或需要离线拷贝
+
+1. [下载最新 ZIP](https://github.com/wqliceman/thinking-tools-100/archive/refs/heads/main.zip)。也可在另一台电脑下载后用 U 盘带过去。
+2. 解压，找到直接包含 `SKILL.md` 的文件夹 `thinking-tools-100-main`，将它改名为 `thinking-tools-100`。
+3. 把**整个文件夹**放到下表的目录，缺少的目录可以新建。更新时先将旧版移出技能目录备份，再放入新版。
+
+| 系统 | 打开目标目录 |
+| --- | --- |
+| Windows | 在资源管理器地址栏输入 `%USERPROFILE%\.agents\skills` |
+| macOS | 在访达按 `⌘ + Shift + G`，输入 `~/.agents/skills` |
+| Linux | 在文件管理器中打开 `~/.agents/skills` |
+
+### 方法四 · 用 npx 安装
+
+已装 Node.js 和 npm 的电脑也可以在终端使用 [Skills CLI](https://github.com/vercel-labs/skills)。按提示确认安装。
+
+```sh
+npx skills add wqliceman/thinking-tools-100 --skill thinking-tools-100 --agent codex --global
+```
+
+以后只更新这个技能，运行 `npx skills update thinking-tools-100 --global`。如果 Windows PowerShell 提示禁止运行 `npx.ps1`，把命令开头的 `npx` 换成 `npx.cmd` 即可。
+
+### 确认装好了
+
+在 Codex 新开对话，输入 `$` 搜索 `thinking-tools-100`。看到「现代思维工具 100 · 思考伙伴」后，试试下面的「第一次用」。如果没出现，重启 Codex，再检查 `SKILL.md` 和 `references` 是否直接放在 `~/.agents/skills/thinking-tools-100/` 下，避免解压时多套一层文件夹。
+
+已有版本若装在 `~/.codex/skills/thinking-tools-100/`，继续使用原目录。更新时以实际安装路径为准。参见 [Codex 技能目录说明](https://developers.openai.com/codex/skills/)和[本仓库维护说明](https://github.com/wqliceman/thinking-tools-100/blob/main/MAINTAINING.md)。
+
 ## 第一次用
 
 在 Codex 对话框里输入 `$thinking-tools-100`，从候选中选择「现代思维工具 100 · 思考伙伴」，接着说你正在想的事。比如直接发下面这句。
