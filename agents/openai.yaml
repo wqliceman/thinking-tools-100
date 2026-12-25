@@ -1,4 +1,4 @@
 interface:
-  display_name: "现代思维工具 100 · 思考伙伴"
+  display_name: "现代思维工具 100 · Thinking Tools 100"
   short_description: "陪你理清困惑、理解现象、换个角度找思路，也能一起练习和复盘"
   default_prompt: "请用 $thinking-tools-100 陪我想想这件事。我还没想清楚，可以先从让我困惑的地方聊起。"

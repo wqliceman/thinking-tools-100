@@ -1,8 +1,35 @@
-# 现代思维工具 100 · 思考伙伴
+# 现代思维工具 100 · Thinking Tools 100
 
 **想不明白一件事时，就从那件事说起。** 你可以带来一句听到的话、一个反复出现的念头、一段经历、一个想法，甚至只是两种说不清的矛盾感受。无需先把它变成一道选择题，也不用记工具名称。
 
-## 在新电脑上安装
+## 选择安装方式
+
+**现代思维工具 100 · Thinking Tools 100** 的技能名为 `thinking-tools-100`。两个发行包使用同一套 100 张工具卡，选择适合当前客户端的一份即可。先在已安装列表搜索技能名，避免重复安装。
+
+### WorkBuddy 桌面端
+
+1. [下载 WorkBuddy 技能包](https://github.com/wqliceman/thinking-tools-100/releases/latest/download/thinking-tools-100-workbuddy.zip)，保留 ZIP 格式。
+2. 打开「专家·技能·连接器」→「技能」→「添加技能」→「上传技能」，选择下载的 ZIP。在「已安装」中确认技能已启用。详见 [WorkBuddy 官方说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
+3. 新开对话，发送下方验证问题。更新时先确认本地修改已有备份，再导入新版。桌面端上传与在技能市场上架是两个独立操作。
+
+**Windows 手动安装**也可以解压 WorkBuddy 专用包，把里面的 `thinking-tools-100` 整个文件夹放进 `%USERPROFILE%\.workbuddy\skills\`。检查文件路径为 `%USERPROFILE%\.workbuddy\skills\thinking-tools-100\SKILL.md`。重新打开已安装列表，确认「现代思维工具 100」已启用。已通过界面导入的用户无需再复制。
+
+### 其他支持 Agent Skills 的客户端
+
+[下载通用技能包](https://github.com/wqliceman/thinking-tools-100/releases/latest/download/thinking-tools-100.zip)。如客户端要求选择目录，解压后选择直接包含 `SKILL.md` 的 `thinking-tools-100` 文件夹。也可以把整个文件夹放入客户端指定的用户技能目录，按该客户端说明刷新。只复制入口文件会丢失工具卡。
+
+通用包遵循 [Agent Skills 目录规范](https://agentskills.io/specification)。`agents/openai.yaml` 仅供 Codex 展示使用。日常使用无需运行脚本。两个 ZIP 和 `SHA256SUMS` 均可从[最新发行页](https://github.com/wqliceman/thinking-tools-100/releases/latest)取得，下载后可用 `Get-FileHash <文件名> -Algorithm SHA256` 核对相应的值。
+
+### 验证是否能读到工具卡
+
+```text
+请使用 thinking-tools-100，读取 references/business.md，告诉我编号 5.3 的工具名。
+再用“每新增一个客户就多一份人工维护”举例，给一个验证办法和一个容易误判的地方。
+```
+
+预期能找到「商业杠杆」，区分一次性开发和持续支持成本，说明复用也可能放大错误。若只看到技能名却读不到卡片，检查 `SKILL.md` 旁是否有 `references/` 和其中 10 个 Markdown 文件。请使用发行页的对应附件，GitHub 自动生成的 Source code 是仓库源码。
+
+## 在 Codex 中安装
 
 先装好 Codex，下面四种方法**任选一种**。想在多台电脑上长期使用和更新，推荐方法二。已能调用 `$thinking-tools-100` 的电脑不用重装，直接看[第一次用](#第一次用)。
 
@@ -55,16 +82,16 @@ npx skills add wqliceman/thinking-tools-100 --skill thinking-tools-100 --agent c
 
 ### 确认装好了
 
-在 Codex 新开对话，输入 `$` 搜索 `thinking-tools-100`。看到「现代思维工具 100 · 思考伙伴」后，试试下面的「第一次用」。如果没出现，重启 Codex，再检查 `SKILL.md` 和 `references` 是否直接放在 `~/.agents/skills/thinking-tools-100/` 下，避免解压时多套一层文件夹。
+在 Codex 新开对话，输入 `$` 搜索 `thinking-tools-100`。看到「现代思维工具 100 · Thinking Tools 100」后，试试下面的「第一次用」。如果没出现，重启 Codex，再检查 `SKILL.md` 和 `references` 是否直接放在 `~/.agents/skills/thinking-tools-100/` 下，避免解压时多套一层文件夹。
 
 已有版本若装在 `~/.codex/skills/thinking-tools-100/`，继续使用原目录。更新时以实际安装路径为准。参见 [Codex 技能目录说明](https://developers.openai.com/codex/skills/)和[本仓库维护说明](https://github.com/wqliceman/thinking-tools-100/blob/main/MAINTAINING.md)。
 
 ## 第一次用
 
-在 Codex 对话框里输入 `$thinking-tools-100`，从候选中选择「现代思维工具 100 · 思考伙伴」，接着说你正在想的事。比如直接发下面这句。
+可以直接说技能名和你想理清的事。在 Codex 也可以输入 `$thinking-tools-100` 选择技能。其他客户端可先在技能列表选中它，再说下面的问题。
 
 ```text
-$thinking-tools-100 陪我想想，为什么有些事，越是想做好，越迟迟不肯开始？
+请用 thinking-tools-100 陪我想想，为什么有些事，越是想做好，越迟迟不肯开始？
 ```
 
 **最方便的问法是「我发现……我想弄明白……」**。只说前半句也行。想让它换一种方式陪你想，就加半句话，比如“先听我说完”“给个反例”“换个人的立场看”或“一次只问一个问题”。
@@ -73,7 +100,7 @@ $thinking-tools-100 陪我想想，为什么有些事，越是想做好，越迟
 
 假设你发现自己拍了很多照片，却很少翻看。换个问法，你会得到完全不同的帮助。
 
-| 你想做什么 | 接在 `$thinking-tools-100` 后面的话 |
+| 你想做什么 | 选中技能后可以这样说 |
 | --- | --- |
 | 弄懂现象 | 拍照当时那么开心，回来却很少翻相册。这两件事矛盾吗？ |
 | 看清自己 | 如果照片不能发给任何人，我还会拍什么？陪我想想这个问题。 |
@@ -90,7 +117,7 @@ $thinking-tools-100 陪我想想，为什么有些事，越是想做好，越迟
 **第一轮，先说出矛盾**
 
 ```text
-$thinking-tools-100 我盼着周末什么都不用干。可真有了一整天空闲，晚上又觉得这一天白过了。
+请用 thinking-tools-100 陪我想想。我盼着周末什么都不用干。可真有了一整天空闲，晚上又觉得这一天白过了。
 我想理解这种感觉，先别帮我排时间表。
 ```
 
@@ -119,49 +146,49 @@ $thinking-tools-100 我盼着周末什么都不用干。可真有了一整天空
 ### 人际与家庭
 
 ```text
-$thinking-tools-100 家人跟我诉苦，我一给建议，对方就不愿继续说了。
+请用 thinking-tools-100 陪我想想。家人跟我诉苦，我一给建议，对方就不愿继续说了。
 从我们两个人的角度分别看看，哪些是我确实观察到的，哪些是我猜的？
 ```
 
 ### 阅读与独立判断
 
 ```text
-$thinking-tools-100 我看到一句话“优秀的人都有长期坚持的爱好”。
+请用 thinking-tools-100 陪我想想。我看到一句话“优秀的人都有长期坚持的爱好”。
 先帮我把这句话最有道理的版本说清楚，再看看从它能不能推出“培养爱好就会变优秀”。
 ```
 
 ### 社会观察
 
 ```text
-$thinking-tools-100 为什么大家私下都嫌某种人情往来麻烦，逢年过节却谁也不愿第一个停下来？
+请用 thinking-tools-100 陪我想想。为什么大家私下都嫌某种人情往来麻烦，逢年过节却谁也不愿第一个停下来？
 从个人处境和群体规则两个角度解释，给一个情况会反过来的例子。
 ```
 
 ### 想象与创作
 
 ```text
-$thinking-tools-100 我想写一篇关于故乡的随笔，但总绕不开怀旧。
+请用 thinking-tools-100 陪我想想。我想写一篇关于故乡的随笔，但总绕不开怀旧。
 换三个意想不到的观察角度，各给我一个能看得见的开场画面，先别替我写全文。
 ```
 
 ### 学习与表达
 
 ```text
-$thinking-tools-100 读书时明明看懂了，讲给别人听却说不清楚。
+请用 thinking-tools-100 陪我想想。读书时明明看懂了，讲给别人听却说不清楚。
 请拿一个生活里的例子，带我练习把知识变成自己的解释。等我回答再点评。
 ```
 
 ### 人生选择
 
 ```text
-$thinking-tools-100 我在考虑要不要搬回离父母近的城市。我看重陪伴，也舍不得现在的生活。
+请用 thinking-tools-100 陪我想想。我在考虑要不要搬回离父母近的城市。我看重陪伴，也舍不得现在的生活。
 先帮我分清哪些是我真正在意的，哪些是我怕将来后悔。一次问我一个问题。
 ```
 
 ### 工作与专业判断
 
 ```text
-$thinking-tools-100 我们想换一种做事方式，但对原来的问题有多严重还没共识。
+请用 thinking-tools-100 陪我想想。我们想换一种做事方式，但对原来的问题有多严重还没共识。
 帮我找出最值得先弄清的事实，再比较保持现状、小范围试一试和全面调整的代价。
 ```
 
@@ -180,7 +207,7 @@ $thinking-tools-100 我们想换一种做事方式，但对原来的问题有多
 
 ## 怎样找到它
 
-想明确调用时，在 Codex 聊天框输入 `$thinking-tools-100`。普通对话也可能自动匹配。想再看用法就发 `$thinking-tools-100 怎么用？给我一句适合当前话题的问法。` 若看不到候选，先新开一个对话，输入 `$` 搜索 `thinking-tools-100`。仍找不到时参看[安装和更新](https://github.com/wqliceman/thinking-tools-100/blob/main/MAINTAINING.md)。
+在「已安装」中查找 `thinking-tools-100`、`Thinking Tools 100` 或「现代思维工具 100」。在 Codex 聊天框输入 `$thinking-tools-100`。普通对话也可能自动匹配。想再看用法就发 `$thinking-tools-100 怎么用？给我一句适合当前话题的问法。` 若看不到候选，先新开一个对话，输入 `$` 搜索 `thinking-tools-100`。仍找不到时参看[安装和更新](https://github.com/wqliceman/thinking-tools-100/blob/main/MAINTAINING.md)。
 
 ---
 

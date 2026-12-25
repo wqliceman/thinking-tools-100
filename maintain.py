@@ -1,5 +1,6 @@
 """Check local files, or verify and fast-forward from the personal repo."""
 import argparse
+import hashlib
 import io
 import re
 import subprocess
@@ -23,13 +24,15 @@ def check(root):
     name = "thinking-tools-100"
     require(entry.startswith(f"---\nname: {name}\ndescription: ") and "\n---\n" in entry,
             "Check SKILL.md name and description")
+    version = re.search(r'^metadata:\n  version: "([0-9]+\.[0-9]+\.[0-9]+)"$', entry.split("\n---\n", 1)[0], re.M)
+    require(version, "Expected metadata.version in SKILL.md")
     for path in ("README.md", "agents/openai.yaml"):
         require("$" + name in read(root / path), f"Wrong invocation in {path}")
 
     links = re.findall(r"\]\((references/[^)]+\.md)\)", entry)
     files = {"references/" + p.name for p in (root / "references").iterdir()
              if p.name.endswith(".md")}
-    require(len(links) == len(set(links)) and set(links) == files,
+    require(len(links) == 10 and len(set(links)) == 10 and set(links) == files,
             f"Unlinked, duplicate or missing reference: {files ^ set(links)}")
 
     counts = [6, 15, 16, 10, 10, 14, 10, 8, 10]
@@ -50,7 +53,40 @@ def check(root):
             ids.add(number)
             names.add(title)
     require(ids == expected, f"Missing {expected - ids}, unexpected {ids - expected}")
-    print(f"OK: {name}, {len(files)} linked files, {len(ids)} distinct tools")
+    print(f"OK: {name} v{version[1]}, {len(files)} linked files, {len(ids)} distinct tools")
+    return version[1], links
+
+
+def package(output):
+    version, links = check(ROOT)
+    name = "thinking-tools-100"
+    files = {p: (ROOT / p).read_text(encoding="utf-8") for p in ["SKILL.md", "README.md", *links]}
+    header, body = files["SKILL.md"].split("\n---\n", 1)
+    # WorkBuddy 展示字段仅放在专用包，避免通用客户端拒绝额外的顶层字段。
+    workbuddy = header.split("\nmetadata:", 1)[0] + f"""
+display_name: 现代思维工具 100
+display_name_en: Thinking Tools 100
+description_zh: 用 100 个思维工具澄清问题、比较选择、练习与复盘。
+description_en: Use 100 thinking tools to clarify questions, compare options, practice and reflect.
+version: "{version}"
+author: wqliceman
+---
+""" + re.sub(r"\[([^\]]+)\]\((references/[^)]+\.md)\)", r"\1 @\2", body)
+
+    output.mkdir(parents=True, exist_ok=False)
+    checksums = []
+    for suffix in ("", "-workbuddy"):
+        path = output / f"{name}{suffix}.zip"
+        contents = files.copy()
+        if suffix:
+            contents["SKILL.md"] = workbuddy
+        else:
+            contents["agents/openai.yaml"] = (ROOT / "agents/openai.yaml").read_text(encoding="utf-8")
+        with zipfile.ZipFile(path, "x") as archive:
+            for key, text in contents.items():
+                archive.writestr(zipfile.ZipInfo(f"{name}/{key}"), text, zipfile.ZIP_DEFLATED)
+        checksums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n")
+    (output / "SHA256SUMS").write_text("".join(checksums), encoding="utf-8", newline="\n")
 
 
 def git(*args):
@@ -79,8 +115,13 @@ def update():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--update", action="store_true", help="校验自己的远端 main，再快进更新")
-    if parser.parse_args().update:
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--package", type=Path, help="在新目录生成通用和 WorkBuddy 发行包")
+    actions.add_argument("--update", action="store_true", help="校验自己的远端 main，再快进更新")
+    args = parser.parse_args()
+    if args.update:
         update()
+    elif args.package:
+        package(args.package)
     else:
         check(ROOT)

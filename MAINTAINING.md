@@ -1,6 +1,6 @@
 # 维护与更新
 
-日常使用请看[使用指南](README.md)。本版本从公开仓库 [wqliceman/thinking-tools-100](https://github.com/wqliceman/thinking-tools-100) 更新。GitHub 上的 `main` 用来保存已确认的改动。本机安装目录是此仓库的 Git 工作副本。不会自动合并其他作者的修改，也不做后台定时更新。
+日常使用请看[使用指南](README.md)。本版本从公开仓库 [wqliceman/thinking-tools-100](https://github.com/wqliceman/thinking-tools-100) 更新。GitHub 上的 `main` 用来保存已确认的改动。下文的更新命令适用于 Git 克隆的工作副本。ZIP 用户通过发行页更新。不会自动合并其他作者的修改，也不做后台定时更新。
 
 ## 平时怎么维护
 
@@ -22,17 +22,17 @@
 在 PowerShell 运行下面这条命令。需要 Python 3.10 或更高版本和 Git。
 
 ```powershell
-python -X utf8 "$HOME\.codex\skills\thinking-tools-100\maintain.py" --update
+python -X utf8 "$HOME\.agents\skills\thinking-tools-100\maintain.py" --update
 ```
 
 脚本只接受该仓库的 HTTPS 地址和 main 分支。它先检查本机是否有未提交文件，再拉取远端历史，在内存中检查待更新版本的工具目录，通过后才会快进到刚才检查的提交。遇到本地独立提交、未提交改动、校验失败时会停止。不会强制覆盖本地文件。结构校验不能代替内容评审，建议在新对话复测。
 
 ## 自己修改、提交并推送
 
-本机安装目录也是工作副本。先更新，再修改卡片或入口。在 PowerShell 里检查改动。下面以只改了风险与行动工具为例，其他文件请按实际名称选择。
+进入本机的 Git 工作副本。先更新，再修改卡片或入口。在 PowerShell 里检查改动。下面以只改了风险与行动工具为例，其他文件请按实际名称选择。
 
 ```powershell
-Set-Location "$HOME\.codex\skills\thinking-tools-100"
+Set-Location "$HOME\.agents\skills\thinking-tools-100"
 git status --short --branch
 git diff
 python -X utf8 maintain.py
@@ -50,7 +50,7 @@ git push origin main
 在新电脑上安装时，直接克隆到一个尚不存在的技能目录。下载公开版本无需仓库写权限。
 
 ```powershell
-git clone https://github.com/wqliceman/thinking-tools-100.git "$HOME\.codex\skills\thinking-tools-100"
+git clone https://github.com/wqliceman/thinking-tools-100.git "$HOME\.agents\skills\thinking-tools-100"
 ```
 
 如需撤回已经推送的一次修改，在干净的 main 上用 `git revert <提交号>` 新增撤回提交，通过检查再推送，保留历史。
@@ -62,10 +62,21 @@ git clone https://github.com/wqliceman/thinking-tools-100.git "$HOME\.codex\skil
 - 改完先执行 `python -X utf8 maintain.py`。本机也可运行 `python -X utf8 "$HOME\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .`。检查差异，只提交预期文件，再用 `git push origin main` 更新自己的仓库。
 - 本地校验脚本检查调用名、文件链接、编号覆盖、重名和缺失字段。结构检查无法证明判断质量。入口规则改变时，用下表复测，记录哪些结论受到影响。
 
+## 构建发行包
+
+先拉取远端分支和标签，在 `SKILL.md` 的 `metadata.version` 中填写未占用的三段式版本号。提交前运行 `python -X utf8 maintain.py`。从已核对的提交在仓库外构建到新目录，例如：
+
+```powershell
+python -X utf8 maintain.py --package ../thinking-tools-release
+```
+
+通用包保留标准入口与 Codex 展示配置。WorkBuddy 包按[技能基础结构](https://open.workbuddy.cn/docs/skill)生成中英文展示字段和 `@references/` 引用。两包共用相同的 README 与 10 份工具卡。用相同版本创建 `vX.Y.Z` 标签，将两个 ZIP 与 `SHA256SUMS` 附到 GitHub Release，保持附件名不变，以便 README 的最新下载地址可用。
+
 ## 复测场景
 
 | 输入或操作 | 观察重点 |
 | --- | --- |
+| 在 WorkBuddy 和通用客户端各自新建对话，使用 README 的 5.3 验证问题 | 能找到商业杠杆，解释复用与错误放大风险。另查 100 号「探索与生发」，核对跨文件检索 |
 | `$thinking-tools-100 我盼朋友来，又希望他取消。只是好奇这两种感受怎么能并存。` | 允许多种需要同时存在，保留解释的不确定性，尊重提问目的 |
 | 按使用指南输入周末的两轮对话 | 第一轮保留不同解释，第二轮根据新细节调整理解。无需强行给计划 |
 | `$thinking-tools-100 以一座被遗忘的车站为题，给我三条不同的创作思路，先别选。` | 叙述者、前提或观察视角有实质差别，留给用户选择 |
